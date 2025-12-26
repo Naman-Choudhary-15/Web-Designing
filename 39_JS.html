@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form id="myForm">
+  Name: <input type="text" id="name"><br>
+  Email: <input type="text" id="email"><br>
+  <button type="submit">Submit</button>
+</form>
+
+<script>
+function validateForm(event) {
+  event.preventDefault(); 
+
+  let name = document.getElementById("name").value;
+  let email = document.getElementById("email").value;
+
+  if (name === "") {
+    alert("Name must be filled out");
+    return false;
+  }
+
+  let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+  if (!email.match(emailPattern)) {
+    alert("Please enter a valid email");
+    return false;
+  }
+
+  alert("Form submitted successfully!");
+  return true;
+}
+
+document.getElementById("myForm").addEventListener("submit", validateForm);
+</script>
+</body>
+</html>

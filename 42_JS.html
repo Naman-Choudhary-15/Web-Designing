@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form with Confirm Box</title>
+</head>
+<body>
+  <form id="myForm">
+    Name: <input type="text" name="name"><br>
+    Email: <input type="email" name="email"><br>
+    College: <input type="college" name="college"><br>
+    <button type="submit">Submit</button>
+  </form>
+
+  <script>
+    document.getElementById("myForm").addEventListener("submit", function(event) {
+    
+      let confirmSubmit = confirm("Are you sure you want to submit the form?");
+      
+      if (!confirmSubmit) {
+        event.preventDefault();
+        alert("Form submission cancelled.");
+      }
+    });
+  </script>
+</body>
+</html>
